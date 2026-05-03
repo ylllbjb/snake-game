@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贪吃蛇游戏</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #1a1a2e;
+            font-family: 'Segoe UI', sans-serif;
+            color: #eee;
+        }
+        .container {
+            text-align: center;
+        }
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #00d4aa;
+        }
+        .info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 400px;
+            margin: 0 auto 10px;
+            padding: 0 5px;
+        }
+        .score {
+            font-size: 1.2rem;
+            color: #ffd700;
+        }
+        .high-score {
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        canvas {
+            border: 2px solid #00d4aa;
+            border-radius: 4px;
+            background: #16213e;
+            display: block;
+            margin: 0 auto;
+        }
+        .controls {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #888;
+        }
+        .btn {
+            background: #00d4aa;
+            color: #1a1a2e;
+            border: none;
+            padding: 10px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: #00b894; }
+        .overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0,0,0,0.7);
+            border-radius: 4px;
+        }
+        .overlay h2 {
+            font-size: 1.8rem;
+            color: #ff6b6b;
+            margin-bottom: 10px;
+        }
+        .overlay p {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        .game-area {
+            position: relative;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>贪吃蛇</h1>
+        <div class="info">
+            <span class="score">得分: <span id="score">0</span></span>
+            <span class="high-score">最高分: <span id="highScore">0</span></span>
+        </div>
+        <div class="game-area">
+            <canvas id="gameCanvas" width="400" height="400"></canvas>
+            <div class="overlay" id="startOverlay">
+                <h2>贪吃蛇</h2>
+                <p>用方向键或 WASD 控制方向</p>
+                <button class="btn" id="startBtn">开始游戏</button>
+            </div>
+            <div class="overlay" id="gameOverOverlay" style="display:none">
+                <h2>游戏结束</h2>
+                <p>得分: <span id="finalScore">0</span></p>
+                <button class="btn" id="restartBtn">再来一局</button>
+            </div>
+        </div>
+        <div class="controls">方向键 / WASD 控制方向 &nbsp;|&nbsp; P 暂停</div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
